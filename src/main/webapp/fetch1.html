@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <title>Insert title here</title>
+<style>
+ div {
+   border: 1px solid blue;
+ }
+</style>
 <script src="https://code.jquery.com/jquery.min.js"></script>
 </head>
 <body>
@@ -12,20 +17,34 @@
 
 
 <script>
-		  let loc = '/data/data.html'
+		  let loc = '/data/data.json'
 			const btn1El = document.querySelector('button')
 			const div1El = document.querySelector('#div1')
 			btn1El.addEventListener('click', function(){
 				
 				fetch( loc )
-				 .then(response => response.text())
+				 //.then(response => response.text())
+				 .then(response => response.json())
 				 .then((data) => {
 					 console.log(data)
-					  div1El.innerHTML= data;
+					  div1El.innerHTML= makeHtml1(data);
 				 })
 				 .catch(error => console.log(error));
 			})
 			
+			
+			function makeHtml1(data) {
+			  let html = '<div>';
+			  data.dataList.forEach(function(item, i){
+				  html +='<ul>'
+				  html +='<li>' + item.name + '</li>'
+				  html +='<li>' + item.language + '</li>'
+				  html +='<li>' + item.age + '</li>'
+				  html +='</ul>'
+			  })
+			  html += '</div>';
+			  return html;
+		  }
 			
 
 </script>
