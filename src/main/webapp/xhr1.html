@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+   <h2>서버로부터 데이터 가져오기</h2>
+   <p>동기방식</p>
+   <a href="http://localhost:8080/AjaxTest/SendData?name=지우&age=20">hi</a><br>
+   <a href="http://localhost:8080/AjaxTest/data/data.html">html</a><br>
+   <button id="btn1">get data</button>
+   <div id="div1"></div>
+   
+   
+   
+   <script>
+   
+    const btn1El  =  document.querySelector('#btn1')
+    const div1El  =  document.querySelector('#div1')
+    
+    btn1El.addEventListener('click', function(){
+    	//1. xhr 객체를 준비
+    	const xhr = new XMLHttpRequest();
+    	//2. 주소를 준비 
+      let loc   = '/data/data.html'
+      //3. data 요청을 준비 : 요청이 GET방식
+      //false : 동기 호출
+      //true  : 비동기 호출 
+      xhr.open('GET', loc, false)
+      //4. 서버를 호출해서 data요청
+      xhr.send()
+      //5. 받은 데이터를 처리 
+      let result = xhr.responseText;
+    	//alert(result)
+    	div1El.innerHTML = result;
+      
+      
+    	
+    })
+    
+   
+   
+   </script>
+</body>
+</html>

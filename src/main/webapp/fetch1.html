@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script src="https://code.jquery.com/jquery.min.js"></script>
+</head>
+<body>
+<h2>fetch Ajax(banilla js)</h2>
+<button>GET DATA</button>
+<div id="div1"></div>
+
+
+<script>
+		  let loc = '/data/data.html'
+			const btn1El = document.querySelector('button')
+			const div1El = document.querySelector('#div1')
+			btn1El.addEventListener('click', function(){
+				
+				fetch( loc )
+				 .then(response => response.text())
+				 .then((data) => {
+					 console.log(data)
+					  div1El.innerHTML= data;
+				 })
+				 .catch(error => console.log(error));
+			})
+			
+			
+
+</script>
+
+</body>
+</html>

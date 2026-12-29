@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+   <h2>서버로부터 데이터 가져오기</h2>
+   <p>비동기방식</p>
+   <a href="http://localhost:8080/AjaxTest/SendData?name=지우&age=20">hi</a><br>
+   <a href="http://localhost:8080/AjaxTest/data/data.html">html</a><br>
+   <button id="btn1">get data</button>
+   <div id="div1"></div>
+   
+   
+   
+   <script>
+   //csv
+   function makeHTML1(data) {
+	      let lines = data.split('\n');
+	      console.log(lines)
+	      let html = '<ul>';
+	      for (let i = 1; i < lines.length; i++) {
+			        let names = lines[i].split(',');
+			        //alert(names[0])
+			        html += '<li>' +names[0]+ '</li>'
+		}
+	      html += '</ul>';
+	      return html;
+   }
+   
+   // json
+   function makeHTML2(data) {
+	     let html = "<ul>"
+	      data.dataList.forEach(function(friend, i) {
+	    	  html += '<li>' +friend.name+ '</li>'
+	    	
+	      })
+	     
+	     
+	     html     +="</ul>";
+	    	 return html;
+   }
+   
+   //xml
+   function makeHTML3(data) {
+     let html = '<ul>'
+     //const names = data.getElementsByTagName('name')
+     const names = data.querySelectorAll('name')
+     for (let name of names){
+     html     += '<li>' + name.innerHTML + '</li>';
+     }
+     
+     html     +="</ul>";
+         return html;
+     
+   }
+   
+   
+   
+   
+   
+   
+   
+    const btn1El  =  document.querySelector('#btn1')
+    const div1El  =  document.querySelector('#div1')
+    
+    btn1El.addEventListener('click', function(){
+    	//1. xhr 객체를 준비
+    	const xhr = new XMLHttpRequest();
+    	//2. 주소를 준비 
+      // let loc   = '/data/data.csv' // makeHTML1
+      //let loc   = '/data/data.json'    // makeHTML2
+       let loc   = '/data/data.xml'    // makeHTML3
+      
+      // ready의 상태가 바뀌면
+      // readyState 
+      //0: new XMLHttpRequest()
+    	//1: open
+    	//2: send
+    	//3: data의 첫 번째 조각이 도착했을 때
+    	//4: data 수신 완료 (모든 데이터 도착)
+    		
+      xhr.onreadystatechange = function() {
+    		if(xhr.readyState == 4){
+    			if( xhr.status == 200 ){
+    				  // csv
+    				  // let data = xhr.responseText
+    				  // div1El.innerHTML = makeHTML1(data);
+    				  
+    				  //json : 서버가 문자열로 json을 보냈다
+    				  // let data = JSON.parse(xhr.responseText);
+    				  // console.dir(data.dataList[0].name)
+    				  // div1El.innerHTML = makeHTML2(data);
+    				  
+    				  //xml
+    				 // let data = xhr.responseText;
+             // console.dir(data)
+             // const parser = new DOMParser();
+             // const xmlDoc = parser.parseFromString(data, "text/xml")
+             
+             let data = xhr.responseXML;
+              div1El.innerHTML = makeHTML3(data);
+    			} else {
+    				alert('서버 오류')
+    			}
+    		}
+    			
+    	}
+    	//xhr.onreadyststechange = function(){}코드는 만나는 순간 바로
+    	//중괄호를 실행하는 것이 아니라, readystate가 바뀔 때 마다 실행하달라고
+    	//미리 설치하는 것
+    
+      //3. data 요청을 준비 : 요청이 GET방식
+      //false : 동기 호출
+      //true  : 비동기 호출 
+      xhr.open('GET', loc, true)
+      //4. 서버를 호출해서 data요청
+      xhr.send()
+      
+      
+      
+    	
+    })
+    
+   
+   
+   </script>
+</body>
+</html>
